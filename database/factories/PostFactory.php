@@ -1,0 +1,23 @@
+<?php
+
+namespace Database\Factories;
+
+use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
+
+class PostFactory extends Factory
+{
+    public function definition(): array
+    {
+        $title = fake()->realText(50);
+        return [
+            'title' => $title,
+            'slug' => Str::slug($title),
+            'thumbnail' => fake()->imageUrl(),
+            'body' => fake()->realText(5000),
+            'active' => fake()->boolean,
+            'published_at' => fake()->dateTime,
+            'user_id' => 1,
+        ];
+    }
+}
